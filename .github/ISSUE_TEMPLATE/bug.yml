@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in Nautica doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a folder of videos
+        2. Right-click a video
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Nautica version
+      description: From the About window, for example 2.0.0.163.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Linux, Windows, macOS]
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+      placeholder: Ubuntu 26.04, Windows 11 24H2, macOS 15.2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: "Linux: ~/.cache/nautica/shell.log. Please remove anything private first."
