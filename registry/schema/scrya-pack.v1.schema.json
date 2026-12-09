@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrya.com/nautica/schema/scrya-pack.v1.schema.json",
+  "title": "Scrya Pack Portable Interchange Format (scrya-pack/v1)",
+  "description": "Vendor-neutral format for sharing pose, lighting, camera, expression, and motion packs across Nautica plugins, ComfyUI tools, and third-party studios.",
+  "type": "object",
+  "required": ["schema", "id", "provider", "type", "title", "license", "safety", "items"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": "scrya-pack/v1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9._-]+:[a-z0-9._/-]+$" },
+    "provider": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["poses", "camera", "lighting", "expressions", "outfits", "shots", "motion", "custom"]
+    },
+    "title": {
+      "type": "object",
+      "required": ["en"],
+      "properties": {
+        "en": { "type": "string" },
+        "ja": { "type": "string" },
+        "ko": { "type": "string" }
+      }
+    },
+    "description": {
+      "type": "object",
+      "properties": {
+        "en": { "type": "string" },
+        "ja": { "type": "string" },
+        "ko": { "type": "string" }
+      }
+    },
+    "license": { "type": "string" },
+    "safety": {
+      "type": "object",
+      "required": ["nsfw"],
+      "properties": {
+        "nsfw": { "type": "boolean" },
+        "rating": { "type": "string", "enum": ["general", "mature", "restricted"] }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "key", "prompt", "media"],
+        "properties": {
+          "id": { "type": "string" },
+          "key": { "type": "string" },
+          "title": {
+            "type": "object",
+            "properties": {
+              "en": { "type": "string" },
+              "ja": { "type": "string" },
+              "ko": { "type": "string" }
+            }
+          },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "prompt": {
+            "type": "object",
+            "required": ["canonical"],
+            "properties": {
+              "canonical": { "type": "string" },
+              "byModel": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              }
+            }
+          },
+          "media": {
+            "type": "object",
+            "required": ["thumbUrl"],
+            "properties": {
+              "thumbUrl": { "type": "string", "format": "uri" },
+              "imageUrl": { "type": ["string", "null"], "format": "uri" },
+              "videoUrl": { "type": ["string", "null"], "format": "uri" },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          },
+          "slotHint": {
+            "type": "object",
+            "properties": {
+              "preferredGroup": { "type": "string", "enum": ["first", "last", "reference", "audio"] },
+              "role": { "type": "string" }
+            }
+          },
+          "attribution": {
+            "type": "object",
+            "properties": {
+              "author": { "type": "string" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

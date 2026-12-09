@@ -1,0 +1,9 @@
+{
+  "firstFrame": "첫 프레임",
+  "lastFrame": "마지막 프레임",
+  "references": "레퍼런스",
+  "sectionDescription": "장면 묘사",
+  "sectionSoundscape": "사운드스케이프",
+  "sectionMusic": "배경 음악",
+  "frameGridHint": "{seconds}초 · {frames}프레임 렌더링 (H3 17k+5 프레임 단위)"
+}

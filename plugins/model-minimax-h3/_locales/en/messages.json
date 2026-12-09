@@ -1,0 +1,9 @@
+{
+  "firstFrame": "First frame",
+  "lastFrame": "Last frame",
+  "references": "References",
+  "sectionDescription": "Description",
+  "sectionSoundscape": "Soundscape",
+  "sectionMusic": "Music",
+  "frameGridHint": "renders {seconds} s · {frames} frames (H3 17k+5 frame grid)"
+}

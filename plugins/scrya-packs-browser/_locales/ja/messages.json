@@ -1,0 +1,16 @@
+{
+  "tabTitle": "Scrya パック",
+  "searchPlaceholder": "ポーズ、照明、カメラを検索…",
+  "allPacks": "すべてのパック",
+  "loading": "Scrya パックを読み込み中…",
+  "empty": "一致する項目がありません。",
+  "inject": "プロンプトに入力",
+  "append": "プロンプトに追記",
+  "sendFirst": "最初のフレームに送る",
+  "sendLast": "最後のフレームに送る",
+  "sendRefAdd": "空きリファレンスに追加",
+  "sendRefReplace": "既存のリファレンスを置き換え",
+  "copyPrompt": "プロンプトをコピー",
+  "findSimilar": "Scrya パックで類似ポーズを検索",
+  "clickHint": "クリック: 入力 · Shift+クリック: 追記 · 中クリック/ドラッグ: リファレンス · 右クリック: 置き換え"
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrya.com/nautica/schema/entry.v1.schema.json",
+  "title": "Nautica Public Plugin Registry Entry (v1)",
+  "type": "object",
+  "required": [
+    "id",
+    "publisher",
+    "kind",
+    "version",
+    "trustTier",
+    "locales",
+    "title",
+    "summary",
+    "repo",
+    "docsPath",
+    "permissions",
+    "host_permissions",
+    "nauticaMinVersion",
+    "maintainers",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+    "publisher": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "kind": { "type": "string", "enum": ["panel", "model-adapter"] },
+    "category": { "type": "string", "enum": ["packs", "models", "prompts", "workflows", "tools"] },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.-]+)?$" },
+    "trustTier": { "type": "string", "enum": ["official", "verified"] },
+    "locales": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["en", "ja", "ko"] },
+      "minItems": 1
+    },
+    "title": {
+      "type": "object",
+      "required": ["en"],
+      "properties": {
+        "en": { "type": "string" },
+        "ja": { "type": "string" },
+        "ko": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["en"],
+      "properties": {
+        "en": { "type": "string" },
+        "ja": { "type": "string" },
+        "ko": { "type": "string" }
+      }
+    },
+    "repo": { "type": "string", "format": "uri" },
+    "docsPath": { "type": "string" },
+    "tarballUrl": { "type": "string", "format": "uri" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "license": { "type": "string" },
+    "permissions": { "type": "array", "items": { "type": "string" } },
+    "host_permissions": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^https://[^/*]+(/.*)?$" }
+    },
+    "nauticaMinVersion": { "type": "string" },
+    "maintainers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrya.com/nautica/schema/manifest.v1.schema.json",
+  "title": "Nautica Plugin & Model Adapter Manifest (v1)",
+  "type": "object",
+  "required": ["manifest_version", "id", "kind", "version", "name", "description", "author", "license"],
+  "additionalProperties": true,
+  "properties": {
+    "manifest_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "description": "Namespaced plugin id in <publisher>/<plugin-slug> form."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["panel", "model-adapter"]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.-]+)?$"
+    },
+    "default_locale": {
+      "type": "string",
+      "enum": ["en", "ja", "ko"],
+      "default": "en"
+    },
+    "locales": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["en", "ja", "ko"] },
+      "minItems": 1
+    },
+    "name": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["en"],
+          "properties": {
+            "en": { "type": "string" },
+            "ja": { "type": "string" },
+            "ko": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "description": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["en"],
+          "properties": {
+            "en": { "type": "string" },
+            "ja": { "type": "string" },
+            "ko": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "author": { "type": "string" },
+    "license": { "type": "string" },
+    "homepage": { "type": "string", "format": "uri" },
+    "nautica_min_version": { "type": "string" },
+    "entrypoint": {
+      "type": "string",
+      "description": "Relative HTML path for kind=panel (e.g. index.html)."
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "packs.read",
+          "packs.provide",
+          "slots.read",
+          "slots.write",
+          "prompt.read",
+          "prompt.write",
+          "ui.contextMenu",
+          "ui.toast",
+          "storage.local",
+          "net.scryaAuth",
+          "media.readHandle",
+          "media.readPath"
+        ]
+      }
+    },
+    "host_permissions": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^https://[^/*]+(/.*)?$" },
+      "description": "Explicit HTTPS origins for CSP connect-src / img-src. Never *, http://, localhost, or private LANs."
+    },
+    "contributes": {
+      "type": "object",
+      "properties": {
+        "panelTab": {
+          "type": "object",
+          "required": ["id", "title"],
+          "properties": {
+            "id": { "type": "string" },
+            "title": { "type": "string" },
+            "icon": { "type": "string" },
+            "location": { "type": "string", "enum": ["refShelf", "sidebar", "modal"] }
+          }
+        },
+        "contextMenus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "surfaces"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "surfaces": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["gallery", "viewer", "filmstrip", "plugin-grid", "slot-tile"] }
+              },
+              "when": {
+                "type": "object",
+                "properties": {
+                  "kind": { "type": "array", "items": { "type": "string", "enum": ["image", "video"] } },
+                  "selection": { "type": "string", "enum": ["single", "multi", "any"] }
+                }
+              },
+              "dynamicSubmenu": { "type": "boolean" }
+            }
+          }
+        },
+        "clickActions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["surface", "gesture", "action"],
+            "properties": {
+              "surface": { "type": "string" },
+              "gesture": { "type": "string", "enum": ["click", "dblclick", "shift+click", "ctrl+click", "auxclick"] },
+              "action": { "type": "string" }
+            }
+          }
+        },
+        "packProviders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "schema"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "schema": { "const": "scrya-pack/v1" },
+              "types": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "detect": {
+      "type": "object",
+      "description": "Workflow matching rules for kind=model-adapter.",
+      "properties": {
+        "anyNodeClass": { "type": "array", "items": { "type": "string" } },
+        "explicitTag": { "type": "string" }
+      }
+    },
+    "frameGrid": {
+      "type": "object",
+      "properties": {
+        "fps": { "type": "number" },
+        "minFrames": { "type": "integer" },
+        "step": { "type": "integer" },
+        "offset": { "type": "integer" },
+        "hint": { "type": "string" }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "properties": {
+        "groups": { "type": "array" },
+        "tokenGrammar": { "type": "object" }
+      }
+    },
+    "promptDialect": {
+      "type": "object",
+      "properties": {
+        "sections": { "type": "array" },
+        "linter": { "type": "string" }
+      }
+    },
+    "graphRewrites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": ["bypassIfInputsMissing", "splitTypedSlots", "compactInputs", "remapWidget"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "firstFrame": "最初のフレーム",
+  "lastFrame": "最後のフレーム",
+  "references": "リファレンス",
+  "sectionDescription": "描写",
+  "sectionSoundscape": "環境音",
+  "sectionMusic": "BGM",
+  "frameGridHint": "{seconds} 秒 · {frames} フレームでレンダリング (H3 17k+5 フレーム単位)"
+}

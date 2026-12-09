@@ -1,0 +1,43 @@
+{
+  "id": "scrya/model-minimax-h3",
+  "publisher": "scrya",
+  "kind": "model-adapter",
+  "category": "models",
+  "version": "1.0.0",
+  "trustTier": "official",
+  "locales": [
+    "en",
+    "ja",
+    "ko"
+  ],
+  "title": {
+    "en": "MiniMax H3 & CodecOPSD Adapter",
+    "ja": "MiniMax H3 ・ CodecOPSD アダプター",
+    "ko": "MiniMax H3 & CodecOPSD 어댑터"
+  },
+  "summary": {
+    "en": "Model Adapter defining MiniMax H3 17k+5 frame grid, 9-slot image/video references (up to 3 videos in CodecOPSD), <Picture N>/<Video N> inline pills, structured prompt dialect, and safe ComfyUI graph rewrites.",
+    "ja": "MiniMax H3 の 17k+5 フレームグリッド、画像・動画リファレンス9枠（CodecOPSD 動画最大3本）、<Picture N>/<Video N> インライン表示、構造化プロンプト、安全なノード書き換えを定義します。",
+    "ko": "MiniMax H3의 17k+5 프레임 그리드, 이미지·동영상 레퍼런스 9슬롯(CodecOPSD 동영상 최대 3개), <Picture N>/<Video N> 태그, 구조화 프롬프트, 안전한 ComfyUI 그래프 변환을 정의합니다."
+  },
+  "repo": "https://github.com/scrya-com/nautica-public/tree/main/plugins/model-minimax-h3",
+  "docsPath": "docs/en/04-model-adapters.md",
+  "license": "MIT",
+  "permissions": [
+    "slots.read",
+    "prompt.read",
+    "packs.read"
+  ],
+  "host_permissions": [],
+  "nauticaMinVersion": "2.0.0",
+  "maintainers": [
+    "johndpope"
+  ],
+  "tags": [
+    "minimax-h3",
+    "codecopds",
+    "model-adapter",
+    "video"
+  ],
+  "sha256": "04531eba102d26049c2f12b65e2e93490cdc2540bced7e35e3dbe26b473be6c2"
+}

@@ -1,0 +1,16 @@
+{
+  "tabTitle": "Scrya Packs",
+  "searchPlaceholder": "Search poses, lighting, camera…",
+  "allPacks": "All packs",
+  "loading": "Loading Scrya packs…",
+  "empty": "No matching pack items.",
+  "inject": "Use prompt",
+  "append": "Append to prompt",
+  "sendFirst": "Send to First frame",
+  "sendLast": "Send to Last frame",
+  "sendRefAdd": "Add to next open reference",
+  "sendRefReplace": "Replace reference slot",
+  "copyPrompt": "Copy prompt",
+  "findSimilar": "Find similar pose in Scrya Packs",
+  "clickHint": "Click: prompt · Shift+Click: append · Middle-click / Drag: reference · Right-click: replace slot"
+}

@@ -1,0 +1,100 @@
+{
+  "manifest_version": 1,
+  "id": "scrya/model-minimax-h3",
+  "kind": "model-adapter",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "locales": ["en", "ja", "ko"],
+  "name": {
+    "en": "MiniMax H3 Video & CodecOPSD Adapter",
+    "ja": "MiniMax H3 動画・CodecOPSD アダプター",
+    "ko": "MiniMax H3 동영상 · CodecOPSD 어댑터"
+  },
+  "description": {
+    "en": "Reference Model Adapter extracting MiniMax H3 rules out of Nautica core: 17k+5 frame grid, 9-slot image/video references (CodecOPSD up to 3 videos), <Picture N>/<Video N> token pills, H3 structured prompt sections, and declarative ComfyUI graph rewrites.",
+    "ja": "MiniMax H3 固有の仕様を Nautica 本体から分離する公式モデルアダプターです。17k+5 フレームグリッド、画像・動画リファレンス9枠（CodecOPSD は動画最大3本）、<Picture N>/<Video N> トークン、H3 セクション構造、宣言的ノード書き換えを提供します。",
+    "ko": "MiniMax H3 전용 규칙을 Nautica 코어에서 분리하는 레퍼런스 모델 어댑터입니다. 17k+5 프레임 그리드, 이미지·동영상 레퍼런스 9슬롯(CodecOPSD 동영상 최대 3개), <Picture N>/<Video N> 토큰, H3 프롬프트 섹션, 선언적 ComfyUI 그래프 변환을 제공합니다."
+  },
+  "author": "Scrya",
+  "license": "MIT",
+  "homepage": "https://scrya.com/nautica/developers",
+  "nautica_min_version": "2.0.0",
+  "permissions": ["slots.read", "prompt.read", "packs.read"],
+  "host_permissions": [],
+  "detect": {
+    "anyNodeClass": [
+      "CodecOPSDRef2VAEncode",
+      "MiniMaxH3ReferenceToVideo",
+      "MiniMaxH3AddGuide",
+      "MiniMaxH3Sampler"
+    ],
+    "explicitTag": "minimax-h3"
+  },
+  "frameGrid": {
+    "fps": 24,
+    "minFrames": 5,
+    "step": 17,
+    "offset": 5,
+    "hint": "__MSG_frameGridHint__"
+  },
+  "slots": {
+    "groups": [
+      {
+        "id": "first",
+        "label": "__MSG_firstFrame__",
+        "max": 1,
+        "accepts": ["image"]
+      },
+      {
+        "id": "last",
+        "label": "__MSG_lastFrame__",
+        "max": 1,
+        "accepts": ["image"]
+      },
+      {
+        "id": "reference",
+        "label": "__MSG_references__",
+        "max": 9,
+        "accepts": ["image", "video"],
+        "maxByKind": { "video": 3 }
+      }
+    ],
+    "tokenGrammar": {
+      "imageTag": "<Picture {n}>",
+      "videoTag": "<Video {n}>",
+      "triggers": ["@", "<"],
+      "orderByNodeClass": {
+        "CodecOPSDRef2VAEncode": "refs_only",
+        "MiniMaxH3ReferenceToVideo": "refs_only",
+        "default": "frames_first"
+      }
+    }
+  },
+  "promptDialect": {
+    "sections": [
+      { "key": "integrated_multimodal_description", "label": "__MSG_sectionDescription__" },
+      { "key": "overall_soundscape", "label": "__MSG_sectionSoundscape__" },
+      { "key": "non_diegetic_music", "label": "__MSG_sectionMusic__" }
+    ],
+    "linter": "h3-linter.js"
+  },
+  "graphRewrites": [
+    {
+      "op": "bypassIfInputsMissing",
+      "classType": "MiniMaxH3AddGuide",
+      "requiredAny": ["image", "audio"]
+    },
+    {
+      "op": "splitTypedSlots",
+      "targetClass": "CodecOPSDRef2VAEncode",
+      "sourcePrefix": "ref_images.ref_image_",
+      "onVideo": {
+        "replaceLoader": "LoadVideo",
+        "inputKey": "file",
+        "targetPrefix": "ref_videos.ref_video_",
+        "max": 3
+      },
+      "compactRemaining": true
+    }
+  ]
+}

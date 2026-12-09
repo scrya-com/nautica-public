@@ -1,0 +1,24 @@
+name: Registry & Docs Validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate plugin manifests, CSP safety & registry index
+        run: python3 tools/validate_registry.py
+      - name: Check developer docs exist for EN / JA / KO
+        run: |
+          for lang in en ja ko; do
+            for f in 01-quickstart.md 02-architecture-and-security.md 03-mouse-and-menus.md 04-model-adapters.md 05-scrya-packs-interop.md 06-submitting-a-pr.md; do
+              test -s "docs/$lang/$f" || { echo "Missing docs/$lang/$f"; exit 1; }
+            done
+          done

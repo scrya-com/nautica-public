@@ -1,0 +1,96 @@
+:root {
+  color-scheme: dark;
+  --bg: var(--nautica-bg, #111318);
+  --surface: var(--nautica-surface, #1b1f27);
+  --border: var(--nautica-border, rgba(255, 255, 255, 0.1));
+  --text: var(--nautica-text, #f3f4f6);
+  --muted: var(--nautica-muted, rgba(255, 255, 255, 0.62));
+  --accent: var(--nautica-accent, #8b5cf6);
+}
+
+:lang(ja) { font-family: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif; }
+:lang(ko) { font-family: "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+select, input[type="search"] {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+}
+
+select { max-width: 170px; }
+input[type="search"] { flex: 1; min-width: 0; }
+select:focus, input[type="search"]:focus { border-color: var(--accent); }
+
+.hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #0a0b0e;
+}
+
+.card-label {
+  padding: 5px 7px;
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--muted);
+}

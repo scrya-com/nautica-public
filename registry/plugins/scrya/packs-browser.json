@@ -1,0 +1,51 @@
+{
+  "id": "scrya/packs-browser",
+  "publisher": "scrya",
+  "kind": "panel",
+  "category": "packs",
+  "version": "1.0.0",
+  "trustTier": "official",
+  "locales": [
+    "en",
+    "ja",
+    "ko"
+  ],
+  "title": {
+    "en": "Scrya Prompt & Pose Packs",
+    "ja": "Scrya プロンプト＆ポーズパック",
+    "ko": "Scrya 프롬프트 & 포즈 팩"
+  },
+  "summary": {
+    "en": "Zero-Flutter panel plugin to search pose, camera, lighting, and expression packs and route items directly to prompts or First/Last/Reference slots via click, drag, and Add/Replace right-click menus.",
+    "ja": "ポーズ・カメラ・ライティング・表情パックを検索し、クリック・ドラッグ・右クリックの追加/置き換えメニューからプロンプトや各種フレーム枠へ直接送信する公式パネルプラグインです。",
+    "ko": "포즈·카메라·조명·표정 팩을 검색해 클릭·드래그·우클릭 추가/교체 메뉴로 프롬프트나 첫/마지막/레퍼런스 슬롯에 바로 적용하는 공식 패널 플러그인입니다."
+  },
+  "repo": "https://github.com/scrya-com/nautica-public/tree/main/plugins/scrya-packs-browser",
+  "docsPath": "docs/en/05-scrya-packs-interop.md",
+  "license": "MIT",
+  "permissions": [
+    "packs.read",
+    "packs.provide",
+    "slots.read",
+    "slots.write",
+    "prompt.write",
+    "ui.contextMenu",
+    "ui.toast"
+  ],
+  "host_permissions": [
+    "https://sjhimebeoulzexcdcxln.supabase.co",
+    "https://pub-a03f8ef7981c443b9941514f2cfd19bb.r2.dev",
+    "https://api.scrya.com"
+  ],
+  "nauticaMinVersion": "2.0.0",
+  "maintainers": [
+    "johndpope"
+  ],
+  "tags": [
+    "scrya-packs",
+    "poses",
+    "zero-flutter",
+    "reference-shelf"
+  ],
+  "sha256": "61db39f6b067c848626543e419558b86d476c4546064ebc3148ae8c91f5b796f"
+}

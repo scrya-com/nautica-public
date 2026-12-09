@@ -1,0 +1,65 @@
+{
+  "manifest_version": 1,
+  "id": "scrya/packs-browser",
+  "kind": "panel",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "locales": ["en", "ja", "ko"],
+  "name": {
+    "en": "Scrya Prompt & Pose Packs",
+    "ja": "Scrya プロンプト＆ポーズパック",
+    "ko": "Scrya 프롬프트 & 포즈 팩"
+  },
+  "description": {
+    "en": "Browse, search, and send Scrya pose, camera, lighting, and expression packs straight to prompt inputs or workflow reference slots (zero-Flutter reference plugin).",
+    "ja": "Scrya のポーズ・カメラ・ライティング・表情パックを検索し、プロンプトやワークフローのリファレンス枠へ直接送信できます。",
+    "ko": "Scrya 포즈·카메라·조명·표정 팩을 검색하고 프롬프트나 워크플로 레퍼런스 슬롯으로 바로 전송합니다."
+  },
+  "author": "Scrya",
+  "license": "MIT",
+  "homepage": "https://scrya.com/nautica/developers",
+  "nautica_min_version": "2.0.0",
+  "entrypoint": "index.html",
+  "permissions": [
+    "packs.read",
+    "packs.provide",
+    "slots.read",
+    "slots.write",
+    "prompt.write",
+    "ui.contextMenu",
+    "ui.toast"
+  ],
+  "host_permissions": [
+    "https://sjhimebeoulzexcdcxln.supabase.co",
+    "https://pub-a03f8ef7981c443b9941514f2cfd19bb.r2.dev",
+    "https://api.scrya.com"
+  ],
+  "contributes": {
+    "panelTab": {
+      "id": "scrya-packs",
+      "title": "__MSG_tabTitle__",
+      "location": "refShelf"
+    },
+    "clickActions": [
+      { "surface": "plugin-grid", "gesture": "click", "action": "inject-prompt" },
+      { "surface": "plugin-grid", "gesture": "shift+click", "action": "append-prompt" },
+      { "surface": "plugin-grid", "gesture": "auxclick", "action": "send-to-ref-next" }
+    ],
+    "packProviders": [
+      {
+        "id": "scrya-public-packs",
+        "title": "Scrya Prompt & Pose Packs",
+        "schema": "scrya-pack/v1",
+        "types": ["poses", "expressions", "lighting", "camera", "shots"]
+      }
+    ],
+    "contextMenus": [
+      {
+        "id": "search-similar-pose",
+        "label": "__MSG_findSimilar__",
+        "surfaces": ["gallery", "viewer"],
+        "when": { "kind": ["image"], "selection": "single" }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "tabTitle": "Scrya 팩",
+  "searchPlaceholder": "포즈, 조명, 카메라 검색…",
+  "allPacks": "모든 팩",
+  "loading": "Scrya 팩 불러오는 중…",
+  "empty": "일치하는 항목이 없습니다.",
+  "inject": "프롬프트에 적용",
+  "append": "프롬프트에 추가",
+  "sendFirst": "첫 프레임으로 보내기",
+  "sendLast": "마지막 프레임으로 보내기",
+  "sendRefAdd": "다음 빈 레퍼런스에 추가",
+  "sendRefReplace": "기존 레퍼런스 교체",
+  "copyPrompt": "프롬프트 복사",
+  "findSimilar": "Scrya 팩에서 유사 포즈 찾기",
+  "clickHint": "클릭: 적용 · Shift+클릭: 추가 · 가운데 클릭/드래그: 레퍼런스 · 우클릭: 슬롯 교체"
+}
